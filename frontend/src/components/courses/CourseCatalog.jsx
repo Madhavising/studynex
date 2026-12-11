@@ -46,8 +46,8 @@ const customSelectStyles = {
     backgroundColor: state.isSelected
       ? "#166534"
       : state.isFocused
-      ? "#1f2937"
-      : "transparent",
+        ? "#1f2937"
+        : "transparent",
     color: "#f9fafb",
     cursor: "pointer",
     fontSize: "13px",
@@ -220,18 +220,19 @@ const CourseCatalog = ({ showControls = false }) => {
   }
 
   return (
-    <div className="w-full space-y-6 px-1 md:px-0 sm:space-y-8">
+    <div className="w-full space-y-6 px-0 md:px-0 sm:space-y-8">
       {/* SECTION HEADING */}
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
+      <div className="flex flex-col items-center justify-center text-center gap-3">
+        <div className="flex flex-col items-center">
+          <div className="flex items-center justify-center gap-2 mb-2">
             <span className="w-7 h-[2px] bg-green-500" />
             <span className="text-green-400 text-xs sm:text-sm font-semibold uppercase tracking-[2px]">
               Start Learning
             </span>
+            <span className="w-7 h-[2px] bg-green-500" />
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-white leading-tight tracking-tight">
             Explore Our <span className="text-green-400">Courses</span>
           </h2>
 
@@ -240,9 +241,9 @@ const CourseCatalog = ({ showControls = false }) => {
           </p>
         </div>
 
-        <span className="text-xs sm:text-sm text-gray-400">
-          {courses.length} courses available
-        </span>
+        {/* <span className="text-xs sm:text-sm text-gray-400">
+    {courses.length} courses available
+  </span> */}
       </div>
 
       {/* SEARCH AND FILTERS */}
@@ -326,7 +327,7 @@ const CourseCatalog = ({ showControls = false }) => {
               onChange={(option) => setSort(option.value)}
               styles={customSelectStyles}
               isSearchable={false}
-              className="col-span-2 sm:col-span-1 text-sm"
+              className="text-sm"
               classNamePrefix="course-select"
             />
           </div>

@@ -46,10 +46,13 @@ const Features = () => {
       <div className="max-w-7xl mx-auto">
         {/* Section Heading */}
         <div className="max-w-2xl mx-auto text-center mb-9 sm:mb-12 lg:mb-16">
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 mb-4 rounded-full border border-green-500/20 bg-green-500/10 text-green-400 text-xs sm:text-sm font-semibold">
-            <Zap size={14} />
-            WHY STUDYNEX
-          </span>
+          {/* <div className="flex items-center justify-center gap-2 mb-2">
+      <span className="w-7 h-[2px] bg-green-500" />
+      <span className="text-green-400 text-xs sm:text-sm font-semibold uppercase tracking-[2px]">
+        Why StudyNex
+      </span>
+      <span className="w-7 h-[2px] bg-green-500" />
+    </div> */}
 
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight tracking-tight">
             Why Choose StudyNex?
