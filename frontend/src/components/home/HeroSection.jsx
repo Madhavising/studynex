@@ -149,10 +149,10 @@ const HeroSection = ({ handleSelectChange }) => {
               Start Learning
               <FaArrowRight className="transition-transform group-hover:translate-x-1" />
             </button>
-            <button className="flex items-center justify-center gap-2 bg-transparent border border-gray-600 hover:border-green-500 text-white px-6 py-3 rounded-lg text-base font-semibold transition-all duration-300">
+            {/* <button className="flex items-center justify-center gap-2 bg-transparent border border-gray-600 hover:border-green-500 text-white px-6 py-3 rounded-lg text-base font-semibold transition-all duration-300">
               <IoChatbubbleOutline className="text-green-400" />
               Explore Dev Paths
-            </button>
+            </button> */}
           </div>
         </div>
 

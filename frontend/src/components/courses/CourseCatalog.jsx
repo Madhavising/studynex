@@ -129,7 +129,7 @@ const CourseCatalog = ({ showControls = false }) => {
   }
 
   return (
-    <div className="w-full space-y-6 sm:space-y-8">
+    <div className="w-full space-y-6 px-2 md:px-0 sm:space-y-8">
       {/* SECTION HEADING */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
@@ -260,13 +260,13 @@ const CourseCatalog = ({ showControls = false }) => {
                     className="w-full h-[105px] xs:h-32 sm:h-44 object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 ) : (
-                 <div className="h-[105px] sm:h-44 flex flex-col items-center justify-center p-2 sm:p-4 text-center bg-gradient-to-br from-green-800 via-gray-900 to-black">
-  <BookOpen className="w-6 h-6 sm:w-10 sm:h-10 text-green-300 mb-2 shrink-0" />
+                  <div className="h-[105px] sm:h-44 flex flex-col items-center justify-center p-2 sm:p-4 text-center bg-gradient-to-br from-green-800 via-gray-900 to-black">
+                    <BookOpen className="w-6 h-6 sm:w-10 sm:h-10 text-green-300 mb-2 shrink-0" />
 
-  <span className="text-xs sm:text-lg font-bold text-white line-clamp-2 leading-tight">
-    {course.title}
-  </span>
-</div>
+                    <span className="text-xs sm:text-lg font-bold text-white line-clamp-2 leading-tight">
+                      {course.title}
+                    </span>
+                  </div>
                 )}
 
                 {/* DIFFICULTY BADGE */}
@@ -313,10 +313,13 @@ const CourseCatalog = ({ showControls = false }) => {
                   )}
                 </div>
 
+               
                 {/* PRICE AND BUTTON */}
                 <div className="mt-auto pt-3 border-t border-gray-800 flex flex-col gap-2">
                   <span className="text-sm sm:text-lg font-extrabold text-white">
-                    ₹ {Number(course.price || 0).toFixed(2)}
+                    {Number(course.price || 0) === 0
+                      ? "FREE"
+                      : `₹ ${Number(course.price).toFixed(2)}`}
                   </span>
 
                   <Link
