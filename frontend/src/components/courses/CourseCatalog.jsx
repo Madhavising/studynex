@@ -260,12 +260,13 @@ const CourseCatalog = ({ showControls = false }) => {
                     className="w-full h-[105px] xs:h-32 sm:h-44 object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 ) : (
-                  <div className="h-[105px] sm:h-44 flex items-center justify-center p-2 sm:p-4 text-center bg-gradient-to-br from-green-800 via-gray-900 to-black">
-                    <BookOpen className="w-6 h-6 sm:w-10 sm:h-10 text-green-300 mb-1" />
-                    <span className="text-xs sm:text-lg font-bold text-white line-clamp-2">
-                      {course.title}
-                    </span>
-                  </div>
+                 <div className="h-[105px] sm:h-44 flex flex-col items-center justify-center p-2 sm:p-4 text-center bg-gradient-to-br from-green-800 via-gray-900 to-black">
+  <BookOpen className="w-6 h-6 sm:w-10 sm:h-10 text-green-300 mb-2 shrink-0" />
+
+  <span className="text-xs sm:text-lg font-bold text-white line-clamp-2 leading-tight">
+    {course.title}
+  </span>
+</div>
                 )}
 
                 {/* DIFFICULTY BADGE */}
