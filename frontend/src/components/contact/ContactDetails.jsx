@@ -27,7 +27,7 @@ const contactDetails = [
 
 const ContactDetails = () => {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 px-3  sm:px-6">
       {contactDetails.map((item, index) => {
         const Icon = item.icon;
         return (

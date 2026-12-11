@@ -8,8 +8,99 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { baseUrl } from "../../api";
+import Select from "react-select";
 
 const capitalize = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
+
+const customSelectStyles = {
+  control: (base, state) => ({
+    ...base,
+    backgroundColor: "#111827",
+    borderColor: state.isFocused ? "#22c55e" : "#374151",
+    borderRadius: "8px",
+    minHeight: "42px",
+    boxShadow: "none",
+    cursor: "pointer",
+    "&:hover": {
+      borderColor: "#22c55e",
+    },
+  }),
+
+  menu: (base) => ({
+    ...base,
+    backgroundColor: "#111827",
+    border: "1px solid #374151",
+    borderRadius: "10px",
+    overflow: "hidden",
+    zIndex: 50,
+  }),
+
+  menuList: (base) => ({
+    ...base,
+    padding: "5px",
+    backgroundColor: "#111827",
+  }),
+
+  option: (base, state) => ({
+    ...base,
+    backgroundColor: state.isSelected
+      ? "#166534"
+      : state.isFocused
+      ? "#1f2937"
+      : "transparent",
+    color: "#f9fafb",
+    cursor: "pointer",
+    fontSize: "13px",
+    padding: "10px 12px",
+    borderRadius: "6px",
+    "&:active": {
+      backgroundColor: "#166534",
+    },
+  }),
+
+  singleValue: (base) => ({
+    ...base,
+    color: "#f9fafb",
+    fontSize: "13px",
+    fontWeight: 500,
+  }),
+
+  placeholder: (base) => ({
+    ...base,
+    color: "#9ca3af",
+    fontSize: "13px",
+  }),
+
+  input: (base) => ({
+    ...base,
+    color: "#ffffff",
+  }),
+
+  noOptionsMessage: (base) => ({
+    ...base,
+    color: "#9ca3af",
+  }),
+
+  indicatorSeparator: () => ({
+    display: "none",
+  }),
+
+  dropdownIndicator: (base, state) => ({
+    ...base,
+    color: state.isFocused ? "#22c55e" : "#9ca3af",
+    "&:hover": {
+      color: "#22c55e",
+    },
+  }),
+
+  clearIndicator: (base) => ({
+    ...base,
+    color: "#9ca3af",
+    "&:hover": {
+      color: "#ef4444",
+    },
+  }),
+};
 
 const CourseCatalog = ({ showControls = false }) => {
   const [courses, setCourses] = useState([]);
@@ -129,7 +220,7 @@ const CourseCatalog = ({ showControls = false }) => {
   }
 
   return (
-    <div className="w-full space-y-6 px-2 md:px-0 sm:space-y-8">
+    <div className="w-full space-y-6 px-1 md:px-0 sm:space-y-8">
       {/* SECTION HEADING */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
@@ -172,42 +263,72 @@ const CourseCatalog = ({ showControls = false }) => {
             />
           </div>
 
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
-            <select
-              className={selectClass}
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            >
-              <option value="all">All categories</option>
-              {categories.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            {/* CATEGORY */}
+            {/* <Select
+              options={[
+                { value: "all", label: "All Categories" },
+                ...categories.map((c) => ({
+                  value: c,
+                  label: c,
+                })),
+              ]}
+              value={{
+                value: category,
+                label: category === "all" ? "All Categories" : category,
+              }}
+              onChange={(option) => setCategory(option.value)}
+              styles={customSelectStyles}
+              isSearchable
+              className="text-sm"
+              classNamePrefix="course-select"
+            /> */}
 
-            <select
-              className={selectClass}
-              value={difficulty}
-              onChange={(e) => setDifficulty(e.target.value)}
-            >
-              <option value="all">All levels</option>
-              <option value="beginner">Beginner</option>
-              <option value="intermediate">Intermediate</option>
-              <option value="advanced">Advanced</option>
-            </select>
+            {/* DIFFICULTY */}
+            <Select
+              options={[
+                { value: "all", label: "All Levels" },
+                { value: "beginner", label: "Beginner" },
+                { value: "intermediate", label: "Intermediate" },
+                { value: "advanced", label: "Advanced" },
+              ]}
+              value={{
+                value: difficulty,
+                label:
+                  difficulty === "all" ? "All Levels" : capitalize(difficulty),
+              }}
+              onChange={(option) => setDifficulty(option.value)}
+              styles={customSelectStyles}
+              isSearchable={false}
+              className="text-sm"
+              classNamePrefix="course-select"
+            />
 
-            <select
-              className={`${selectClass} col-span-2 sm:col-span-1`}
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-            >
-              <option value="newest">Newest first</option>
-              <option value="title">Title A–Z</option>
-              <option value="price-low">Price: low to high</option>
-              <option value="price-high">Price: high to low</option>
-              <option value="lessons">Most lessons</option>
-            </select>
+            {/* SORT */}
+            <Select
+              options={[
+                { value: "newest", label: "Newest First" },
+                { value: "title", label: "Title A–Z" },
+                { value: "price-low", label: "Price: Low to High" },
+                { value: "price-high", label: "Price: High to Low" },
+                { value: "lessons", label: "Most Lessons" },
+              ]}
+              value={{
+                value: sort,
+                label: {
+                  newest: "Newest First",
+                  title: "Title A–Z",
+                  "price-low": "Price: Low to High",
+                  "price-high": "Price: High to Low",
+                  lessons: "Most Lessons",
+                }[sort],
+              }}
+              onChange={(option) => setSort(option.value)}
+              styles={customSelectStyles}
+              isSearchable={false}
+              className="col-span-2 sm:col-span-1 text-sm"
+              classNamePrefix="course-select"
+            />
           </div>
 
           <div className="flex items-center justify-between gap-2">
@@ -278,11 +399,11 @@ const CourseCatalog = ({ showControls = false }) => {
               {/* COURSE DETAILS */}
               <div className="flex flex-col flex-1 p-2.5 sm:p-4 lg:p-5 gap-2 sm:gap-3">
                 {/* CATEGORY */}
-                {course.category && (
+                {/* {course.category && (
                   <span className="w-fit max-w-full truncate text-[9px] sm:text-xs text-gray-400 bg-gray-900 border border-gray-800 rounded-full px-2 py-1">
                     {course.category}
                   </span>
-                )}
+                )} */}
 
                 {/* TITLE */}
                 <Link to={`/courses/${course.slug}`}>
@@ -313,7 +434,6 @@ const CourseCatalog = ({ showControls = false }) => {
                   )}
                 </div>
 
-               
                 {/* PRICE AND BUTTON */}
                 <div className="mt-auto pt-3 border-t border-gray-800 flex flex-col gap-2">
                   <span className="text-sm sm:text-lg font-extrabold text-white">
