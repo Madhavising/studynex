@@ -90,8 +90,29 @@ export const AuthProvider = ({ children }) => {
   //   }
   // }, []);
 
-  const token = req.cookies?.[REFRESH_COOKIE];
-if (!token) return res.json({ success: true, accessToken: null, user: null }); // no session yet is normal
+
+  const refreshSession = useCallback(async () => {
+  try {
+    const res = await fetch(`${baseUrl}/api/auth/refresh`, {
+      method: "POST",
+      credentials: "include",
+    });
+    if (!res.ok) throw new Error("No session");
+    const json = await res.json();
+    if (!json.accessToken) {           // server said: nobody is logged in
+      setAccessToken(null);
+      setUser(null);
+      return false;
+    }
+    setAccessToken(json.accessToken);
+    setUser(json.user);
+    return true;
+  } catch {
+    setAccessToken(null);
+    setUser(null);
+    return false;
+  }
+}, []);
 
   // Restore the session when the page loads
   useEffect(() => {
