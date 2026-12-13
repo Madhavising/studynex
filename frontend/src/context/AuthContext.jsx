@@ -72,23 +72,26 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   // Gets a new access token using the refresh cookie
-  const refreshSession = useCallback(async () => {
-    try {
-      const res = await fetch(`${baseUrl}/api/auth/refresh`, {
-        method: "POST",
-        credentials: "include",
-      });
-      if (!res.ok) throw new Error("No session");
-      const json = await res.json();
-      setAccessToken(json.accessToken);
-      setUser(json.user);
-      return true;
-    } catch {
-      setAccessToken(null);
-      setUser(null);
-      return false;
-    }
-  }, []);
+  // const refreshSession = useCallback(async () => {
+  //   try {
+  //     const res = await fetch(`${baseUrl}/api/auth/refresh`, {
+  //       method: "POST",
+  //       credentials: "include",
+  //     });
+  //     if (!res.ok) throw new Error("No session");
+  //     const json = await res.json();
+  //     setAccessToken(json.accessToken);
+  //     setUser(json.user);
+  //     return true;
+  //   } catch {
+  //     setAccessToken(null);
+  //     setUser(null);
+  //     return false;
+  //   }
+  // }, []);
+
+  const token = req.cookies?.[REFRESH_COOKIE];
+if (!token) return res.json({ success: true, accessToken: null, user: null }); // no session yet is normal
 
   // Restore the session when the page loads
   useEffect(() => {

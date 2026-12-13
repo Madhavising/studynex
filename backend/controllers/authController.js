@@ -90,8 +90,11 @@ const login = asyncHandler(async (req, res) => {
 
 // POST /api/auth/refresh: swap the refresh cookie for a new access token
 const refresh = asyncHandler(async (req, res) => {
+  // const token = req.cookies?.[REFRESH_COOKIE];
+  // if (!token) throw new AppError('No active session', 401);
+
   const token = req.cookies?.[REFRESH_COOKIE];
-  if (!token) throw new AppError('No active session', 401);
+if (!token) return res.json({ success: true, accessToken: null, user: null }); // no session yet is normal
 
   const record = await RefreshToken.findOne({ tokenHash: hashToken(token) });
   if (!record) {
