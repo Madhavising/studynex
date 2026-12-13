@@ -15,10 +15,20 @@ const signAccessToken = (user) =>
 const hashToken = (token) => crypto.createHash('sha256').update(token).digest('hex');
 
 // Cookie is only sent to /api/auth routes, and JavaScript cannot read it
+// const cookieOptions = () => ({
+//   httpOnly: true,
+//   secure: process.env.NODE_ENV === 'production',
+//   sameSite: 'lax',
+//   path: '/api/auth',
+//   maxAge: REFRESH_TTL_DAYS * 24 * 60 * 60 * 1000,
+// });
+
+const isProd = process.env.NODE_ENV === 'production';
+
 const cookieOptions = () => ({
   httpOnly: true,
-  secure: process.env.NODE_ENV === 'production',
-  sameSite: 'lax',
+  secure: isProd,
+  sameSite: isProd ? 'none' : 'lax', // 'none' lets the cookie cross from Netlify to Render
   path: '/api/auth',
   maxAge: REFRESH_TTL_DAYS * 24 * 60 * 60 * 1000,
 });
